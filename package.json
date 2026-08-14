@@ -1,0 +1,13 @@
+{
+  "name": "smart-clipboard",
+  "version": "1.0.0",
+  "description": "Умный буфер обмена — обмен текстом и файлами через временные комнаты в реальном времени",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

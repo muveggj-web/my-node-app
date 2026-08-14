@@ -1,0 +1,145 @@
+/* style.css
+   Общие стили поверх Tailwind: шапка, карточки, кнопки —
+   выдержаны в минималистичной тёмно-светлой палитре. */
+
+.top-header {
+  background: #18191c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px 24px;
+  text-align: center;
+}
+
+/* Поддержка "чёлки"/индикатора домой на телефонах (iOS safe area) */
+.safe-top {
+  padding-top: max(20px, env(safe-area-inset-top));
+}
+.safe-bottom {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+/* На телефонах не даём тексту/полям выходить за экран и убираем "прыжки" при фокусе */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+input, textarea, button {
+  font-size: 16px; /* предотвращает авто-зум Safari при фокусе на поле */
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.btn-primary {
+  background: #18191c;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: #2c2d31;
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: #f1f2f4;
+  color: #18191c;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background: #e6e7ea;
+}
+
+.btn-header {
+  background: #2c2d31;
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-header:hover {
+  background: #3a3b40;
+}
+
+.btn-header-danger {
+  background: transparent;
+  color: #f87171;
+  border: 1px solid #3a3b40;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-header-danger:hover {
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f2f4;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s ease;
+}
+.btn-icon:hover {
+  background: #e6e7ea;
+}
+
+/* Пузыри сообщений в чате */
+.msg-bubble {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  max-width: 80%;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.copy-btn {
+  background: #f1f2f4;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+.copy-btn:hover {
+  background: #e6e7ea;
+}
+
+#qrReader video {
+  border-radius: 12px;
+}

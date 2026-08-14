@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#18191c">
+<title>Комната — Умный буфер обмена</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#f4f5f7] min-h-[100dvh] flex flex-col">
+
+  <!-- Шапка комнаты -->
+  <header class="top-header safe-top flex items-center justify-between !text-left">
+    <div>
+      <p class="text-xs text-gray-400">Комната</p>
+      <h1 class="text-lg font-semibold text-white" id="roomIdLabel">—</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="usersCount" class="text-xs text-gray-400 mr-2 hidden sm:inline">1 онлайн</span>
+      <button id="showQrBtn" class="btn-header">🔗 QR-код</button>
+      <button id="leaveBtn" class="btn-header-danger">Выйти</button>
+    </div>
+  </header>
+
+  <!-- Зона сообщений -->
+  <main id="messages" class="flex-1 overflow-y-auto p-4 space-y-3 max-w-2xl w-full mx-auto"></main>
+
+  <!-- Пустое состояние -->
+  <div id="emptyState" class="flex-1 flex items-center justify-center text-gray-400 text-sm px-4 -mt-12">
+    Пока пусто. Отправьте текст или файл — они появятся здесь у всех участников.
+  </div>
+
+  <!-- Нижняя панель ввода -->
+  <footer class="bg-white border-t border-gray-200 p-3 safe-bottom">
+    <form id="composerForm" class="max-w-2xl mx-auto flex items-end gap-2">
+      <label class="btn-icon shrink-0" title="Прикрепить файл">
+        📎
+        <input type="file" id="fileInput" class="hidden" multiple>
+      </label>
+      <textarea
+        id="textInput"
+        rows="1"
+        placeholder="Введите текст…"
+        class="flex-1 resize-none rounded-[10px] border border-gray-300 px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-gray-800 max-h-32"
+      ></textarea>
+      <button type="submit" class="btn-primary px-5 shrink-0">Отправить</button>
+    </form>
+    <div id="filePreview" class="max-w-2xl mx-auto mt-2 flex flex-wrap gap-2"></div>
+  </footer>
+
+  <!-- Модальное окно: QR-код комнаты -->
+  <div id="qrModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+    <div class="card p-6 text-center max-w-xs w-full">
+      <h3 class="font-semibold text-gray-800 mb-3">Отсканируйте, чтобы войти</h3>
+      <canvas id="qrCanvas" class="mx-auto rounded-lg"></canvas>
+      <p id="roomLinkText" class="text-xs text-gray-400 mt-3 break-all"></p>
+      <button id="copyLinkBtn" class="btn-secondary w-full mt-4">📋 Копировать ссылку</button>
+      <button id="closeQrBtn" class="text-sm text-gray-400 mt-3 hover:text-gray-600">Закрыть</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно: просмотр изображения во весь экран -->
+  <div id="imageModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
+    <img id="imageModalSrc" class="max-h-[85vh] max-w-full rounded-lg shadow-2xl" src="">
+    <button id="closeImageBtn" class="absolute top-4 right-4 text-white text-3xl leading-none">×</button>
+  </div>
+
+  <!-- Тост-уведомление (например, "Скопировано") -->
+  <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 bg-[#18191c] text-white text-sm px-4 py-2 rounded-[10px] shadow-lg z-50"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/room.js"></script>
+</body>
+</html>
